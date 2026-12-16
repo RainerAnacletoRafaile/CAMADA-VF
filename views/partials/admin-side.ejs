@@ -1,0 +1,10 @@
+<aside class="side-nav">
+  <a class="brand brand-light mb-4" href="/admin"><span class="brand-mark"><i class="bi bi-paw-fill"></i></span><span>CAMADA<small>Cachorros en adopción</small></span></a>
+  <div class="admin-tag"><i class="bi bi-shield-lock-fill me-2"></i>Administrador</div>
+  <nav class="side-links">
+    <a class="<%= currentPath === '/admin' ? 'active' : '' %>" href="/admin"><i class="bi bi-house"></i>Inicio</a>
+    <a class="<%= currentPath.includes('/publicadores') ? 'active' : '' %>" href="/admin/publicadores"><i class="bi bi-people"></i>Publicadores</a>
+    <a class="<%= currentPath.includes('/reportes') ? 'active' : '' %>" href="/admin/reportes"><i class="bi bi-flag"></i>Reportes</a>
+  </nav>
+  <form class="side-logout" method="POST" action="/logout"><button type="submit"><i class="bi bi-box-arrow-left"></i>Cerrar sesión</button></form>
+</aside>

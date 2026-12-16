@@ -1,0 +1,12 @@
+<%- include('../partials/head', { title }) %>
+<div class="dashboard-shell"><%- include('../partials/publisher-side') %><main class="dashboard-main">
+  <header class="dashboard-header"><div><h1><i class="bi bi-person me-2"></i>Mi perfil</h1><p>Actualiza tus datos de contacto.</p></div><div class="user-chip"><span class="avatar"><i class="bi bi-person-fill"></i></span><strong><%= user.nombre %></strong></div></header>
+  <%- include('../partials/flash') %>
+  <form method="POST" action="/publicador/perfil" class="content-card p-3 p-lg-4">
+    <div class="row g-3"><div class="col-md-6"><label class="form-label">Nombre completo</label><input class="form-control" name="nombre" maxlength="30" value="<%= perfil.nombre %>" required></div><div class="col-md-6"><label class="form-label">Correo electrónico</label><input class="form-control" name="correo" type="email" maxlength="100" value="<%= perfil.correo %>" required></div><div class="col-md-6"><label class="form-label">WhatsApp</label><div class="input-group"><span class="input-group-text">+51</span><input class="form-control" name="whatsapp" maxlength="9" inputmode="numeric" value="<%= perfil.whatsapp %>" pattern="9[0-9]{8}" required></div></div></div>
+    <hr class="my-4"><h2 class="h5">Cambiar contraseña <span class="text-muted fw-normal small">(opcional)</span></h2><p class="small text-muted">Deja estos campos vacíos si no deseas cambiarla.</p>
+    <div class="row g-3"><div class="col-md-6"><label class="form-label">Contraseña actual</label><input class="form-control" type="password" name="password_actual" autocomplete="current-password"></div><div class="col-md-6"><label class="form-label">Nueva contraseña</label><input class="form-control" type="password" name="password_nueva" minlength="8" autocomplete="new-password"></div></div>
+    <div class="text-end mt-4"><button class="btn btn-primary" type="submit"><i class="bi bi-save me-2"></i>Guardar cambios</button></div>
+  </form>
+</main></div>
+<%- include('../partials/footer') %>

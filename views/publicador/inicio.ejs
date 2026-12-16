@@ -1,0 +1,29 @@
+<%- include('../partials/head', { title }) %>
+<div class="dashboard-shell"><%- include('../partials/publisher-side') %><main class="dashboard-main">
+  <header class="dashboard-header"><div><h1><i class="bi bi-house me-2"></i>Inicio</h1><p>Resumen de tus publicaciones.</p></div><div class="user-chip"><span class="avatar"><i class="bi bi-person-fill"></i></span><strong><%= user.nombre %></strong></div></header>
+  <%- include('../partials/flash') %>
+  <div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="stat-card stat-purple"><span class="stat-icon"><i class="bi bi-heart-fill"></i></span><div><strong><%= resumen.total_likes %></strong><span>Likes totales</span></div></div></div>
+    <div class="col-md-4"><div class="stat-card stat-green"><span class="stat-icon"><i class="bi bi-paw-fill"></i></span><div><strong><%= resumen.total_camadas %></strong><span>Camadas publicadas</span></div></div></div>
+    <div class="col-md-4"><div class="stat-card stat-blue"><span class="stat-icon"><i class="bi bi-emoji-smile-fill"></i></span><div><strong><%= resumen.total_cachorros %></strong><span>Cachorros registrados</span></div></div></div>
+  </div>
+  <section class="content-card chart-card mb-4">
+    <div class="section-heading mb-3"><div><h2 class="h5 mb-1">Estado de tus cachorros</h2><p class="small text-muted mb-0">Un vistazo rápido a tus publicaciones.</p></div><span class="chart-total"><i class="bi bi-bar-chart-fill me-1"></i><%= Number(estados.disponibles) + Number(estados.en_proceso) + Number(estados.adoptados) %> en total</span></div>
+    <% const totalEstados = Number(estados.disponibles) + Number(estados.en_proceso) + Number(estados.adoptados); %>
+    <% const porcentajeDisponible = totalEstados ? Math.round(Number(estados.disponibles) / totalEstados * 100) : 0; %>
+    <% const porcentajeProceso = totalEstados ? Math.round(Number(estados.en_proceso) / totalEstados * 100) : 0; %>
+    <% const porcentajeAdoptado = totalEstados ? Math.round(Number(estados.adoptados) / totalEstados * 100) : 0; %>
+    <div class="chart-row"><div class="chart-label"><span><i class="chart-dot dot-available"></i>Disponibles</span><strong><%= estados.disponibles %> · <%= porcentajeDisponible %>%</strong></div><div class="chart-track"><div class="chart-fill fill-available" style="width:<%= porcentajeDisponible %>%"></div></div></div>
+    <div class="chart-row"><div class="chart-label"><span><i class="chart-dot dot-process"></i>En proceso</span><strong><%= estados.en_proceso %> · <%= porcentajeProceso %>%</strong></div><div class="chart-track"><div class="chart-fill fill-process" style="width:<%= porcentajeProceso %>%"></div></div></div>
+    <div class="chart-row"><div class="chart-label"><span><i class="chart-dot dot-adopted"></i>Adoptados</span><strong><%= estados.adoptados %> · <%= porcentajeAdoptado %>%</strong></div><div class="chart-track"><div class="chart-fill fill-adopted" style="width:<%= porcentajeAdoptado %>%"></div></div></div>
+  </section>
+  <section class="content-card p-3 p-lg-4">
+    <div class="section-heading"><div><h2 class="h4 mb-1"><i class="bi bi-paw-fill text-primary me-2"></i>Mis camadas publicadas</h2><p class="text-muted small mb-0">Resumen de la información que has compartido.</p></div><a class="btn btn-primary" href="/publicador/camadas/nueva"><i class="bi bi-plus-lg me-1"></i>Nueva camada</a></div>
+    <% if (!camadas.length) { %><div class="empty-state py-5"><i class="bi bi-images"></i><h3>Aún no tienes publicaciones</h3><p>Cuando publiques tu primera camada, aparecerá aquí.</p><a href="/publicador/camadas/nueva" class="btn btn-primary">Publicar una camada</a></div><% } else { %>
+      <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Camada</th><th>Ubicación</th><th>Cachorros</th><th>Likes</th><th>Estado</th></tr></thead><tbody>
+      <% camadas.forEach(c => { %><tr><td><strong>Nacimiento <%= String(c.mes_nacimiento).padStart(2,'0') %>/<%= c.anio_nacimiento %></strong><div class="small text-muted">Publicada <%= new Date(c.creado_en).toLocaleDateString('es-PE') %></div></td><td><%= c.distrito %>, <%= c.provincia %></td><td><%= c.total_cachorros %></td><td><i class="bi bi-heart-fill text-primary"></i> <%= c.total_likes %></td><td><span class="status-pill <%= c.estado === 'activa' ? 'status-ok' : 'status-muted' %>"><%= c.estado %></span><a class="small d-block mt-1" href="/camadas/<%= c.camada_id %>" target="_blank">Ver publicación</a></td></tr><% }) %>
+      </tbody></table></div>
+    <% } %>
+  </section>
+</main></div>
+<%- include('../partials/footer') %>

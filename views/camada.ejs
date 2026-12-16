@@ -1,0 +1,29 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/public-nav') %>
+<main class="container py-5">
+  <%- include('partials/flash') %>
+  <a href="/#catalogo" class="back-link mb-3 d-inline-block"><i class="bi bi-arrow-left"></i> Volver al catálogo</a>
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="content-card p-4">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2"><div><span class="eyebrow">Publicación de camada</span><h1 class="h2 mb-1">Camada de <%= camada.publicador_nombre %></h1><p class="text-muted"><i class="bi bi-geo-alt"></i> <%= camada.distrito %>, <%= camada.provincia %>, <%= camada.departamento %></p></div><span class="status-pill status-ok">Activa</span></div>
+        <div class="row g-3 mt-2">
+          <% cachorros.forEach((p, i) => { %>
+            <div class="col-sm-6 col-xl-4"><div class="puppy-card h-100">
+              <% if (p.foto_path) { %><img class="detail-puppy-photo" src="<%= p.foto_path %>" alt="Fotografía de cachorro"><% } else { %><div class="photo-placeholder detail-puppy-photo"><i class="bi bi-image"></i><small>Fotografía pendiente</small></div><% } %>
+              <div class="p-3"><strong><%= p.raza || `Cachorro ${i+1}` %></strong><div class="small text-muted mt-1">Color: <%= p.color %></div><div class="small text-muted">Sexo: <%= p.sexo === 'no_especificado' ? 'No especificado' : p.sexo %></div><span class="status-pill <%= p.estado === 'disponible' ? 'status-ok' : 'status-muted' %> mt-2"><%= p.estado.replace('_',' ') %></span></div>
+            </div></div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="content-card p-4 mb-3"><h2 class="h5">Información de contacto</h2><p class="mb-1"><strong><%= camada.publicador_nombre %></strong></p><p class="text-muted small">Nacimiento: <%= String(camada.mes_nacimiento).padStart(2,'0') %>/<%= camada.anio_nacimiento %></p>
+        <a class="btn btn-success w-100 mb-2" target="_blank" rel="noopener" href="https://wa.me/<%= whatsapp %>?text=<%= encodeURIComponent('Hola, vi tu camada en CAMADA y quisiera más información.') %>"><i class="bi bi-whatsapp me-2"></i>Contactar por WhatsApp</a>
+        <form method="POST" action="/camadas/<%= camada.camada_id %>/like"><button class="btn btn-outline-primary w-100" type="submit" <%= yaTieneLike ? 'disabled' : '' %>><i class="bi bi-heart-fill me-2"></i><%= yaTieneLike ? 'Ya diste like' : 'Me gusta' %> · <%= camada.likes %></button></form>
+      </div>
+      <div class="content-card p-4"><h2 class="h6">Reportar publicación</h2><p class="small text-muted">Ayúdanos a mantener una comunidad segura.</p><form method="POST" action="/camadas/<%= camada.camada_id %>/reportar"><select class="form-select mb-2" name="motivo" required><option value="">Selecciona un motivo</option><option value="contenido_inadecuado">Contenido inadecuado</option><option value="informacion_falsa">Información falsa</option><option value="posible_venta">Posible venta de animales</option><option value="maltrato">Posible maltrato</option><option value="otro">Otro</option></select><textarea class="form-control mb-2" name="detalle" maxlength="80" rows="2" placeholder="Detalle opcional (máx. 80 caracteres)"></textarea><button class="btn btn-outline-secondary btn-sm" type="submit">Enviar reporte</button></form></div>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

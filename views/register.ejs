@@ -1,0 +1,24 @@
+<%- include('partials/head', { title }) %>
+<div class="auth-page">
+  <div class="auth-brand-panel">
+    <a class="brand brand-light" href="/"><span class="brand-mark"><i class="bi bi-paw-fill"></i></span><span>CAMADA<small>Cachorros en adopción</small></span></a>
+    <div class="auth-illustration auth-photo"><img src="/img/puppies/mestizo-jardin.jpg" alt="Cachorro en fotografía referencial"><span>Ayuda a que cada cachorrito encuentre un hogar.</span></div>
+    <div class="auth-benefits"><span><i class="bi bi-lightning-charge"></i> Registro rápido</span><span><i class="bi bi-paw"></i> Publica tus camadas</span><span><i class="bi bi-people"></i> Conecta con adoptantes</span></div>
+  </div>
+  <div class="auth-content">
+    <div class="auth-card">
+      <a href="/login" class="back-link"><i class="bi bi-arrow-left"></i> Volver al inicio de sesión</a>
+      <h1>Regístrate como <span>Publicador</span></h1><p class="text-muted mb-4">Crea tu cuenta para comenzar a publicar tus camadas.</p>
+      <%- include('partials/flash') %>
+      <form method="POST" action="/registro" class="needs-validation" novalidate>
+        <div class="mb-3"><label class="form-label" for="nombre">Nombre completo</label><input class="form-control" id="nombre" name="nombre" maxlength="30" placeholder="Tu nombre completo" required></div>
+        <div class="mb-3"><label class="form-label" for="correo">Correo electrónico</label><input class="form-control" id="correo" name="correo" type="email" maxlength="100" placeholder="ejemplo@correo.com" required></div>
+        <div class="mb-3"><label class="form-label" for="whatsapp">WhatsApp</label><div class="input-group"><span class="input-group-text">+51</span><input class="form-control" id="whatsapp" name="whatsapp" inputmode="numeric" maxlength="9" placeholder="987654321" pattern="9[0-9]{8}" required></div><div class="form-text">Lo usaremos para que las personas interesadas puedan contactarte.</div></div>
+        <div class="mb-4"><label class="form-label" for="password">Contraseña</label><div class="input-group"><input class="form-control" id="password" name="password" type="password" minlength="8" required><button class="btn btn-outline-secondary" type="button" data-toggle-password="password"><i class="bi bi-eye"></i></button></div><div class="form-text">Mínimo 8 caracteres.</div></div>
+        <button class="btn btn-primary btn-lg w-100" type="submit">Crear cuenta <i class="bi bi-person-plus ms-2"></i></button>
+      </form>
+      <p class="text-center mt-4 mb-0">¿Ya tienes una cuenta? <a href="/login" class="fw-semibold">Iniciar sesión</a></p>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,233 @@
+
+<%- include('partials/head', { title }) %>
+<%- include('partials/public-nav') %>
+
+<main>
+  <!-- PORTADA -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">
+          <i class="bi bi-heart-fill me-2"></i>
+          Comunidad de adopción
+        </span>
+
+        <h1>Un hogar para cada <span>cachorrito</span></h1>
+
+        <p>
+          Conectamos familias que tienen camadas de cachorros
+          con personas que desean brindarles un hogar responsable.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-primary btn-lg" href="/publicar">
+            <i class="bi bi-plus-lg me-2"></i>
+            Publicar una camada
+          </a>
+
+          <a class="btn btn-outline-primary btn-lg" href="#catalogo">
+            <i class="bi bi-paw me-2"></i>
+            Ver catálogo de cachorros
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <img
+          src="/img/hero-camada.jpg"
+          alt="Cachorro Golden Retriever para adopción"
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS -->
+  <section class="container benefit-strip" id="sobre">
+
+    <div class="benefit">
+      <span><i class="bi bi-paw-fill"></i></span>
+      <div>
+        <strong>Publica fácilmente</strong>
+        <small>Registra tu camada en minutos.</small>
+      </div>
+    </div>
+
+    <div class="benefit">
+      <span><i class="bi bi-search-heart"></i></span>
+      <div>
+        <strong>Explora y elige</strong>
+        <small>Encuentra cachorros cerca de ti.</small>
+      </div>
+    </div>
+
+    <div class="benefit">
+      <span><i class="bi bi-shield-check"></i></span>
+      <div>
+        <strong>Adopción responsable</strong>
+        <small>Promovemos hogares seguros.</small>
+      </div>
+    </div>
+
+    <div class="benefit">
+      <span><i class="bi bi-whatsapp"></i></span>
+      <div>
+        <strong>Contacto directo</strong>
+        <small>Comunícate con el publicador.</small>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CATÁLOGO DESTACADO -->
+  <section class="container py-5" id="catalogo">
+
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">Encuentra un compañero</span>
+        <h2>
+          <i class="bi bi-paw-fill text-primary me-2"></i>
+          Cachorros disponibles
+        </h2>
+      </div>
+
+      <a class="small fw-semibold" href="/catalogo">
+        Ver todo el catálogo
+        <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    <% if (!cachorros.length) { %>
+
+      <div class="empty-state">
+        <i class="bi bi-heart"></i>
+        <h3>Pronto habrá nuevos cachorritos</h3>
+        <p>
+          Estamos preparando el catálogo.
+          Vuelve a visitarnos pronto.
+        </p>
+      </div>
+
+    <% } else { %>
+
+      <div class="row g-4">
+
+        <% cachorros.forEach(p => { %>
+
+          <%
+            const numero = String(p.whatsapp || '').replace(/\D/g, '');
+
+            const nacional = numero.startsWith('51')
+              ? numero.slice(2)
+              : numero;
+
+            const numeroWhatsApp = /^9\d{8}$/.test(nacional)
+              ? `51${nacional}`
+              : null;
+
+            const mensajeWhatsApp =
+              `Hola, vi en CAMADA la publicación de un cachorro ${p.raza || ''} en ${p.distrito}, ${p.provincia}. ¿Podrías brindarme más información sobre su adopción?`;
+          %>
+
+          <div class="col-sm-6 col-lg-4 col-xl-3">
+
+            <article class="puppy-card h-100">
+
+              <a
+                href="/camadas/<%= p.camada_id %>"
+                class="photo-frame"
+                aria-label="Ver detalles de la camada"
+              >
+
+                <% if (p.foto_path) { %>
+
+                  <img
+                    src="<%= p.foto_path %>"
+                    alt="Fotografía de cachorro"
+                  >
+
+                <% } else { %>
+
+                  <div class="photo-placeholder">
+                    <i class="bi bi-image"></i>
+                    <small>Fotografía pendiente</small>
+                  </div>
+
+                <% } %>
+
+                <span class="photo-label">
+                  <%= p.raza || 'Cachorro' %>
+                </span>
+
+              </a>
+
+              <div class="p-3">
+
+                <h3 class="h6 mb-2">
+                  <%= p.raza || 'Cachorro en adopción' %>
+                </h3>
+
+                <p class="small text-muted mb-1">
+                  <i class="bi bi-geo-alt-fill text-primary me-1"></i>
+                  <%= p.distrito %>, <%= p.provincia %>
+                </p>
+
+                <p class="small text-muted mb-2">
+                  <i class="bi bi-calendar3 me-1"></i>
+                  Nacidos:
+                  <%= String(p.mes_nacimiento).padStart(2, '0') %>/<%= p.anio_nacimiento %>
+                </p>
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                  <span class="status-pill status-ok">
+                    <i class="bi bi-check-circle-fill me-1"></i>
+                    Disponible
+                  </span>
+
+                  <span class="small text-muted">
+                    <i class="bi bi-heart-fill text-primary"></i>
+                    <%= p.likes %>
+                  </span>
+
+                </div>
+
+                <% if (numeroWhatsApp) { %>
+
+                  <a
+                    class="btn btn-whatsapp w-100 mt-3"
+                    href="https://wa.me/<%= numeroWhatsApp %>?text=<%= encodeURIComponent(mensajeWhatsApp) %>"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i class="bi bi-whatsapp me-2"></i>
+                    Contactar por WhatsApp
+                  </a>
+
+                <% } else { %>
+
+                  <button
+                    class="btn btn-secondary w-100 mt-3"
+                    type="button"
+                    disabled
+                  >
+                    <i class="bi bi-whatsapp me-2"></i>
+                    WhatsApp no disponible
+                  </button>
+
+                <% } %>
+
+              </div>
+            </article>
+
+          </div>
+
+        <% }) %>
+
+      </div>
+
+    <% } %>
+
+  </section>
+</main>
+
+<%- include('partials/footer') %>
